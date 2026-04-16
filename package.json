@@ -1,0 +1,24 @@
+{
+  "name": "ssh-terminal",
+  "version": "1.0.0",
+  "description": "A browser-based SSH terminal. Connects to remote servers from a web UI without needing a local terminal app.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "postinstall": "node scripts/copy-vendor.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "ssh2": "^1.15.0",
+    "ws": "^8.17.1",
+    "xterm": "^5.3.0",
+    "xterm-addon-fit": "^0.8.0"
+  },
+  "license": "MIT"
+}

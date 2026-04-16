@@ -1,0 +1,25 @@
+services:
+  ssh-terminal:
+    build: .
+    image: ssh-terminal:latest
+    container_name: ssh-terminal
+    restart: unless-stopped
+    # Bind to localhost only by default. Put a reverse proxy (nginx, Caddy,
+    # Traefik) in front to terminate TLS and expose publicly.
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      # Recommended in production: set this to the host(s) you actually
+      # want users to be able to reach via the terminal.
+      ALLOWED_HOSTS: "${ALLOWED_HOSTS:-}"
+      MAX_SESSIONS_PER_IP: "${MAX_SESSIONS_PER_IP:-5}"
+      SSH_READY_TIMEOUT: "${SSH_READY_TIMEOUT:-20000}"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

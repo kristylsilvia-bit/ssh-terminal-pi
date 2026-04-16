@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SSH Terminal</title>
+    <link rel="stylesheet" href="/vendor/xterm.css" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">SSH Terminal</div>
+      <div id="status" class="status status-idle">disconnected</div>
+    </header>
+
+    <main>
+      <section id="connect-panel" class="panel">
+        <h1>Connect to a server</h1>
+        <form id="connect-form" autocomplete="off">
+          <div class="row">
+            <label>
+              Host
+              <input
+                name="host"
+                type="text"
+                placeholder="example.com"
+                required
+                autocomplete="off"
+              />
+            </label>
+            <label class="narrow">
+              Port
+              <input name="port" type="number" min="1" max="65535" value="22" />
+            </label>
+          </div>
+
+          <label>
+            Username
+            <input name="username" type="text" required autocomplete="off" />
+          </label>
+
+          <label>
+            Password
+            <input name="password" type="password" autocomplete="new-password" />
+          </label>
+
+          <button type="submit" id="connect-btn">Connect</button>
+
+          <p class="hint">
+            Credentials are sent only to this server over your current
+            connection and are used to open an SSH session. They are never
+            stored.
+          </p>
+        </form>
+      </section>
+
+      <section id="terminal-panel" class="panel panel-terminal hidden">
+        <div class="terminal-header">
+          <span id="session-label">session</span>
+          <button id="disconnect-btn" type="button">Disconnect</button>
+        </div>
+        <div id="terminal"></div>
+      </section>
+    </main>
+
+    <script src="/vendor/xterm.js"></script>
+    <script src="/vendor/xterm-addon-fit.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
